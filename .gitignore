@@ -1,6 +1,9 @@
 # generic files to ignore
 .*
 
+# Shared VS Code workspace configuration.
+!/.vscode/
+
 # python temp paths
 __pycache__/
 *.py[cod]

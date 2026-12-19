@@ -1,0 +1,63 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Blender: Launch Release",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/../build_windows_x64_vc17_Release/bin/Release/blender.exe",
+            "args": [
+                "--factory-startup"
+            ],
+            "cwd": "${workspaceFolder}/../build_windows_x64_vc17_Release/bin/Release",
+            "symbolSearchPath": "${workspaceFolder}/../build_windows_x64_vc17_Release/source/creator/Release",
+            "requireExactSource": false,
+            "console": "internalConsole"
+        },
+        {
+            "name": "Blender: Launch Release + Python",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/../build_windows_x64_vc17_Release/bin/Release/blender.exe",
+            "args": [
+                "--factory-startup",
+                "--python",
+                "${workspaceFolder}/.vscode/blender_debugpy.py"
+            ],
+            "serverReadyAction": {
+                "pattern": "Blender Python debugger listening on 127\\.0\\.0\\.1:[0-9]+",
+                "action": "startDebugging",
+                "name": "Blender: Attach Python",
+                "killOnServerStop": true
+            },
+            "cwd": "${workspaceFolder}/../build_windows_x64_vc17_Release/bin/Release",
+            "symbolSearchPath": "${workspaceFolder}/../build_windows_x64_vc17_Release/source/creator/Release",
+            "requireExactSource": false,
+            "console": "internalConsole"
+        },
+        {
+            "name": "Blender: Attach to Process",
+            "type": "cppvsdbg",
+            "request": "attach",
+            "processId": "${command:pickProcess}",
+            "symbolSearchPath": "${workspaceFolder}/../build_windows_x64_vc17_Release/source/creator/Release",
+            "requireExactSource": false
+        },
+        {
+            "name": "Blender: Attach Python",
+            "type": "debugpy",
+            "request": "attach",
+            "connect": {
+                "host": "127.0.0.1",
+                "port": 15678
+            },
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/scripts",
+                    "remoteRoot": "./5.4/scripts"
+                }
+            ],
+            "justMyCode": false
+        }
+    ]
+}
